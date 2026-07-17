@@ -1,0 +1,17 @@
+trigger:
+  branches:
+    include:
+      - main
+  tags:
+    include:
+      - '*'
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+  - script: |
+      echo "Source Branch: $(Build.SourceBranch)"
+      echo "Source Version: $(Build.SourceVersion)"
+      echo "Build Reason: $(Build.Reason)"
+    displayName: 'Print Build Info'
